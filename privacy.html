@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>プライバシーポリシー | SAMURAID</title>
+  <style>
+    :root { --fg:#111827; --muted:#6b7280; --line:#e5e7eb; --brand:#007AFF; }
+
+    /* 背景と基本 */
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; color:var(--fg); background:#f6f7f8; }
+
+    /* ===== 黒いヘッダー（利用規約と同じ雰囲気） ===== */
+    header{
+      background:#0a0a0a;
+      color:#fff;
+      text-align:center;
+      padding:42px 16px 34px;
+    }
+    header h1{ margin:0; font-size:28px; font-weight:800; letter-spacing:.02em; }
+    header .sub{ margin-top:8px; font-size:14px; letter-spacing:.12em; opacity:.9; }
+
+    /* ===== 白いカード ===== */
+    .wrap{ max-width: 960px; margin: 36px auto 120px; padding: 0 16px; }
+    .card{
+      background:#fff; border:1px solid var(--line); border-radius:12px;
+      padding:38px 42px; box-shadow: 0 4px 10px rgba(0,0,0,.04);
+    }
+
+    /* セクション（details/summary をカード内の見出し風に） */
+    details{ border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:16px 0; background:#fff; }
+    summary{ font-weight:700; cursor:pointer; }
+    p{ line-height:1.9; font-size:15px; margin:10px 0 0; }
+    a{ color:var(--brand); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    /* 下部の同意バー（必要なら残す） */
+    .footer{
+      position:sticky; bottom:0; background:#fff;
+      border-top:1px solid var(--line); padding:14px 16px;
+      display:flex; gap:12px; align-items:center; justify-content:center;
+    }
+    .btn{ padding:12px 16px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+    .btn.primary{ background:var(--brand); color:#fff; border-color:var(--brand); }
+    @media print{ .footer, header { display:none } }
+  </style>
+</head>
+<body>
+
+  <!-- 黒ヘッダー -->
+  <header>
+    <h1>プライバシーポリシー</h1>
+    <div class="sub">SAMURAID</div>
+  </header>
+
+  <!-- 白カード -->
+  <div class="wrap">
+    <div class="card">
+      <p>本プライバシーポリシー（以下「本ポリシー」）は、SAMURAID（以下「本アプリ」）における個人情報等の取扱いを定めるものです。本アプリを利用する方（以下「ユーザー」）は、本ポリシーに同意した上でご利用ください。</p>
+
+      <details open><summary>1. 収集する情報</summary>
+        <p>連絡先、アカウント、端末・ログ、位置情報（同意時のみ）、クッキー等、問い合わせ内容 など。</p>
+      </details>
+
+      <details><summary>2. 取得方法</summary>
+        <p>ユーザー入力、端末設定・権限、解析ツール、サーバーログ等。</p>
+      </details>
+
+      <details><summary>3. 利用目的</summary>
+        <p>提供・維持、本人確認、利便性向上、品質改善、問い合わせ対応、不正防止、法令順守。</p>
+      </details>
+
+      <details><summary>4. 法的根拠・同意の撤回</summary>
+        <p>同意、契約、正当な利益、法的義務。設定や問い合わせで撤回可能。</p>
+      </details>
+
+      <details><summary>5. 保存期間</summary>
+        <p>目的達成に必要な期間または法令期間。不要時は削除・匿名化。</p>
+      </details>
+
+      <details><summary>6. 第三者提供・共同利用</summary>
+        <p>法令、委託、決済、分析等の必要範囲で提供。</p>
+      </details>
+
+      <details><summary>7. 外部サービス</summary>
+        <p>Firebase、Google Analytics for Firebase 等を利用する場合があり、各社ポリシーに従います。</p>
+      </details>
+
+      <details><summary>8. クッキー等</summary>
+        <p>機能提供・利用状況把握のため使用。ブラウザ・端末設定で制御可能。</p>
+      </details>
+
+      <details><summary>9. 位置情報</summary>
+        <p>明示的同意に基づき必要最小限で利用。</p>
+      </details>
+
+      <details><summary>10. セキュリティ</summary>
+        <p>暗号化・アクセス制御・監査等の安全管理措置。</p>
+      </details>
+
+      <details><summary>11. 未成年の利用</summary>
+        <p>保護者の同意の上で利用してください。</p>
+      </details>
+
+      <details><summary>12. 利用者の権利</summary>
+        <p>開示・訂正・利用停止等の請求が可能。詳細はお問い合わせください。</p>
+      </details>
+
+      <details><summary>13. 事業者情報・問い合わせ先</summary>
+        <p>事業者名：＜事業者名＞／所在地：＜住所＞／代表者：笠井 瑛多／メール：<a href="mailto:＜メール＞">＜メール＞</a></p>
+      </details>
+
+      <details><summary>14. 改定</summary>
+        <p>改定時は本ページまたはアプリ内で周知します。</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- 同意バー（要らなければこのdivごと削除OK） -->
+  <div class="footer">
+    <input id="agree" type="checkbox" />
+    <label for="agree">プライバシーポリシーに同意します</label>
+    <button class="btn" onclick="window.print()">印刷</button>
+    <button class="btn primary" id="continue" disabled>同意して続行</button>
+  </div>
+
+  <script>
+    const agree = document.getElementById('agree');
+    const btn = document.getElementById('continue');
+    agree.addEventListener('change', ()=>{ btn.disabled = !agree.checked; });
+    btn.addEventListener('click', ()=>{ alert('同意ありがとうございます'); });
+  </script>
+</body>
+</html>

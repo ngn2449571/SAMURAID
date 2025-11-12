@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>お問い合わせ</title>
+  <style>
+    :root { --bg:#fff; --card:#fff; --text:#0f172a; --muted:#4b5563; --line:#e5e7eb; --hint:#9aa0a6; --primary:#2563eb; --error:#ef4444; }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans JP","Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--text)}
+    .wrap{max-width:720px; margin:0 auto; padding:16px}
+    h1{font-size:26px; margin:0 0 8px}
+    .sub{color:var(--muted); margin:0 0 16px}
+    .label{font-size:14px; color:#374151; margin:8px 0 6px}
+    .row{display:flex; align-items:center; gap:8px}
+    .input,.textarea,select{
+      width:100%; font-size:16px; color:#1f2937;
+      padding:12px; border-radius:12px; border:1px solid var(--line); background:#fafafa
+    }
+    .textarea{min-height:140px; resize:vertical}
+    .error{border-color:var(--error)!important}
+    .errorText{color:var(--error); font-size:12px; margin-top:4px}
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{
+      padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; user-select:none
+    }
+    .chip.active{background:var(--primary); border-color:var(--primary); color:#fff; font-weight:600}
+    .count{display:flex; justify-content:flex-end; color:#6b7280; font-size:12px; margin:4px 0 0}
+    .btn{
+      width:100%; height:48px; border-radius:12px; border:none; background:var(--primary);
+      color:#fff; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; margin-top:12px
+    }
+    .btn[disabled]{opacity:.7; cursor:not-allowed}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0}
+    .toast{position:fixed; inset:auto 16px 16px 16px; max-width:720px; margin:0 auto; display:none}
+    .toast .msg{background:#111827; color:#fff; padding:12px 14px; border-radius:10px}
+    .meta{color:#9aa0a6; font-size:12px; margin-top:12px}
+    .spinner{width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(1turn)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>お問い合わせ</h1>
+    <p class="sub">ご意見・ご要望・不具合報告などがあれば、下記のフォームから送信してください。</p>
+
+    <div class="card">
+      <label class="label" for="name">お名前</label>
+      <input id="name" class="input" type="text" placeholder="山田 太郎" autocomplete="name">
+
+      <label class="label" for="email">メールアドレス</label>
+      <input id="email" class="input" type="email" placeholder="you@example.com" autocomplete="email">
+      <div id="emailError" class="errorText" style="display:none">メール形式が正しくありません</div>
+
+      <label class="label">トピック</label>
+      <div class="chips" id="chips">
+        <div class="chip active" data-topic="バグ報告">バグ報告</div>
+        <div class="chip" data-topic="機能要望">機能要望</div>
+        <div class="chip" data-topic="使い方の質問">使い方の質問</div>
+        <div class="chip" data-topic="その他">その他</div>
+      </div>
+
+      <label class="label" for="message">内容</label>
+      <textarea id="message" class="textarea" placeholder="できるだけ詳しくご記入ください（例：発生手順、期待する動作、端末/ブラウザなど）" maxlength="500"></textarea>
+      <div class="count"><span id="count">0</span>/500</div>
+
+      <button id="submit" class="btn" disabled>
+        <span id="btnIcon" class=""></span><span>送信する</span>
+      </button>
+
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><div class="msg" id="toastMsg"></div></div>
+
+  <!-- Firebase (v10 CDN, ESM) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ===== ここにあなたの Firebase 設定を貼る ====
